@@ -1,0 +1,39 @@
+name: ErrorSMPspecial
+prefix: Error SMP Special
+version: '1.0.0'
+main: dev.phantom.cycle.SmpPlugin
+api-version: '26.1'
+description: Error SMP Special - timed border start, PvP phases, random Hardcore/Lifesteal cycles, hearts, revival beacons, End lock, jail and rule bans.
+commands:
+  cycle:
+    description: Show or control the SMP cycle (testing / console use).
+    usage: /cycle <status|skip|mode <survival|hardcore|lifesteal>>
+    permission: phantomcycle.admin
+  rules:
+    description: Show the server rules.
+    usage: /rules
+  rulebook:
+    description: Get the signed Rule Book.
+    usage: /rulebook
+  heart:
+    description: Withdraw or give hearts (Lifesteal only).
+    usage: /heart <withdraw [amount] | give <player> [amount]>
+  hearts:
+    description: Operator tools for hearts.
+    usage: /hearts check
+    permission: phantomcycle.admin
+  jail:
+    description: Jail or release a player (operators).
+    usage: /jail <player> | /jail release <player>
+    permission: phantomcycle.admin
+  rulebreak:
+    description: Punish a rule break with an escalating ban.
+    usage: /rulebreak <player> <rule> | /rulebreak history|pardon <player>
+    permission: phantomcycle.admin
+  offhand:
+    description: Swap the items in your main hand and off hand.
+    usage: /offhand
+    aliases: [swap]
+permissions:
+  phantomcycle.admin:
+    default: op

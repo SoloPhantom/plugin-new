@@ -1,0 +1,56 @@
+# All times are in seconds / minutes of SERVER RUNTIME (the timer pauses while the server is off).
+border-seconds: 600        # phase 1: one-chunk border
+safe-seconds: 1800         # phase 2: normal border, PvP OFF
+pvp-seconds: 1800          # phase 3: PvP ON, still Survival
+cycle-min-minutes: 20      # random time between mode switches (min)
+cycle-max-minutes: 60      # random time between mode switches (max)
+start-hearts: 10
+max-hearts: 20
+revive-hearts: 5           # hearts a revived player comes back with if they had 0
+lose-heart-on-natural-death: true   # Lifesteal: also lose a heart on non-PvP deaths
+
+# The End stays sealed until this many REAL days after the first start (portals can still be filled).
+end-unlock-days: 5
+
+# Resource packs live INSIDE the plugin jar.
+# Java players: pick ONE way to deliver the pack.
+#   A) host.enabled: true  -> the plugin serves the pack itself on <port> (open/forward that TCP port!)
+#   B) url: "https://..."   -> you upload the same pack zip (from the jar's packs/java-pack.zip) yourself
+# Bedrock players: the plugin copies the Bedrock pack into plugins/Geyser-Spigot/packs/ automatically.
+resource-pack:
+  host:
+    enabled: false
+    port: 8123
+    public-address: ""      # your server's public IP or domain, e.g. play.example.com
+  url: ""
+  required: false
+  install-bedrock-pack: true
+
+# Operators who drop/throw items, run the commands below, or use the items below are banned
+# and the action is cancelled. Set enabled: false while you are setting the server up!
+admin-guard:
+  enabled: true
+  ban-hours: 24
+  commands: [give]
+  operator-items:
+    - COMMAND_BLOCK
+    - CHAIN_COMMAND_BLOCK
+    - REPEATING_COMMAND_BLOCK
+    - COMMAND_BLOCK_MINECART
+    - STRUCTURE_BLOCK
+    - STRUCTURE_VOID
+    - JIGSAW
+    - BARRIER
+    - LIGHT
+    - DEBUG_STICK
+    - KNOWLEDGE_BOOK
+    - TEST_BLOCK
+    - TEST_INSTANCE_BLOCK
+
+# Escalating rule bans (rule 4 never gets one): 1st = first-days, 2nd of the SAME rule = second-days, 3rd = permanent.
+rule-punishment:
+  first-days: 3
+  second-days: 5
+
+combat-seconds: 8            # combat tag length; leaving while tagged costs 1 heart in every mode
+switch-warning-seconds: 15   # "Mode switching in N seconds." countdown above the hotbar
